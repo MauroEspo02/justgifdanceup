@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Gif Dance Cup — Classifica</title>
+<meta name="description" content="La classifica ufficiale della Just Gif Dance Cup: Passo di danza, Comicità, Bellezza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<style>
+  :root{
+    --bg:#13081f; --panel:#1f1033; --panel2:#2a1645; --line:#3b2160;
+    --ink:#fbf4ff; --muted:#b9a5d1;
+    --pink:#ff3d8b; --yellow:#ffd23f; --cyan:#3de0ff;
+    --gold:#ffd23f; --silver:#d7dbe6; --bronze:#e59a5c;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink); background:var(--bg); min-height:100vh;
+    background-image:
+      radial-gradient(60rem 30rem at 10% -10%, rgba(255,61,139,.28), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, rgba(61,224,255,.18), transparent 60%),
+      radial-gradient(40rem 30rem at 50% 110%, rgba(255,210,63,.12), transparent 60%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+  header{text-align:center;padding:18px 0 8px}
+  .kicker{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h1{
+    font-family:"Bungee",Impact,sans-serif;font-weight:400;
+    font-size:clamp(2.2rem,8vw,4.6rem);line-height:.95;margin:.25em 0 .2em;
+    background:linear-gradient(90deg,var(--yellow),var(--pink) 55%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));
+  }
+  h1.logo{background:none;filter:none;margin:.1em auto .3em;max-width:560px}
+  h1.logo img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(255,61,139,.35));animation:bop 2.4s ease-in-out infinite}
+  @keyframes bop{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+  @media (prefers-reduced-motion:reduce){h1.logo img{animation:none}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sub{color:var(--muted);margin:0}
+  .sub b{color:var(--ink)}
+
+  nav.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:26px 0 30px}
+  .tab{
+    font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;
+    padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--panel);color:var(--ink);transition:.15s;
+  }
+  .tab:hover{border-color:var(--pink)}
+  .tab[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 6px 24px rgba(255,61,139,.35)}
+
+  /* PODIO */
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:end;margin-bottom:34px}
+  .pod{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .pod .frame{
+    width:100%;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;position:relative;cursor:zoom-in;
+    background:var(--panel2);border:3px solid var(--c);box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  .pod .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .pod .badge{
+    position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;font-family:"Bungee",sans-serif;font-size:1.05rem;
+    background:var(--c);color:#1b0d2b;box-shadow:0 3px 0 rgba(0,0,0,.35);
+  }
+  .pod .name{font-weight:700;margin-top:10px;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+  .pod .by{color:var(--muted);font-size:.85rem;text-align:center}
+  .pod .step{
+    width:100%;margin-top:10px;border-radius:12px 12px 4px 4px;text-align:center;
+    background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));
+    color:#1b0d2b;font-family:"Bungee",sans-serif;padding:10px 4px;
+  }
+  .pod .step small{display:block;font-family:"DM Sans",sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .pod.p1{--c:var(--gold)} .pod.p2{--c:var(--silver)} .pod.p3{--c:var(--bronze)}
+  .pod.p1 .step{padding:22px 4px;font-size:1.6rem}
+  .pod.p2 .step{padding:14px 4px;font-size:1.25rem}
+  .pod.p3 .step{padding:8px 4px;font-size:1.1rem}
+
+  /* LISTA */
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{
+    display:grid;grid-template-columns:44px 72px 1fr auto;gap:14px;align-items:center;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:10px 14px 10px 10px;
+  }
+  .row .pos{font-family:"Bungee",sans-serif;font-size:1.2rem;text-align:center;color:var(--muted)}
+  .row .thumb{width:72px;height:72px;border-radius:12px;overflow:hidden;background:var(--panel2);cursor:zoom-in}
+  .row .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .row .info{min-width:0}
+  .row .name{font-weight:700;overflow-wrap:anywhere}
+  .row .by{color:var(--muted);font-size:.85rem}
+  .bars{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+  .bar{display:grid;grid-template-columns:22px 1fr 34px;gap:6px;align-items:center;font-size:.8rem;color:var(--muted)}
+  .bar .track{height:7px;border-radius:9px;background:var(--panel2);overflow:hidden}
+  .bar .fill{height:100%;border-radius:9px}
+  .bar .n{text-align:right;font-variant-numeric:tabular-nums}
+  .c-danza{background:var(--pink)} .c-comicita{background:var(--yellow)} .c-bellezza{background:var(--cyan)}
+  .row .score{font-family:"Bungee",sans-serif;font-size:1.5rem;text-align:right}
+  .row .score small{display:block;font-family:"DM Sans",sans-serif;font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  .empty{text-align:center;padding:60px 20px;border:2px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+  .empty .big{font-size:3rem}
+
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:50px}
+  footer a{color:var(--muted)}
+  .linkbtn{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px}
+  .admin textarea{width:100%;min-height:140px;margin-top:12px;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;background:rgba(10,4,18,.9);display:none;place-items:center;z-index:50;padding:20px;cursor:zoom-out}
+  .lb.open{display:grid}
+  .lb figure{margin:0;max-width:min(92vw,720px);text-align:center}
+  .lb img{max-width:100%;max-height:75vh;border-radius:var(--radius);display:block;margin:0 auto}
+  .lb figcaption{margin-top:12px;font-weight:700}
+  .lb figcaption span{display:block;color:var(--muted);font-weight:400;font-size:.9rem;margin-top:4px}
+
+  /* ADMIN */
+  .admin{margin-top:46px;background:var(--panel);border:1.5px solid var(--pink);border-radius:var(--radius);padding:18px}
+  .admin h2{font-family:"Bungee",sans-serif;font-weight:400;font-size:1.3rem;margin:0 0 4px;color:var(--pink)}
+  .admin p.hint{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+  .admin form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:18px}
+  .admin input[type=text],.admin input[type=number]{
+    font:inherit;color:var(--ink);background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-width:0;
+  }
+  .admin input[type=file]{font:inherit;color:var(--muted);font-size:.85rem;min-width:0}
+  .btn{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 14px}
+  .btn:hover{border-color:var(--cyan)}
+  .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff}
+  .btn.danger{color:#ff8fb6}
+  .btn.sm{padding:4px 10px;font-size:1rem;line-height:1}
+  .arow{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .arow img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--panel2)}
+  .arow .fields{display:grid;grid-template-columns:1fr;gap:8px}
+  .arow .votes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .vote{background:var(--panel2);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+  .vote label{font-size:.78rem;color:var(--muted);font-weight:700}
+  .vote .ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
+  .vote input{text-align:center;padding:5px 4px !important}
+  .arow .file{font-size:.75rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+  .arow .file.warn{color:var(--yellow)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+  .toast.show{opacity:1}
+
+  @media (max-width:640px){
+    .podium{gap:8px}
+    .pod .name{font-size:.85rem}
+    .pod .by{font-size:.75rem}
+    .pod .badge{width:30px;height:30px;font-size:.85rem}
+    .row{grid-template-columns:30px 56px 1fr auto;gap:10px}
+    .row .thumb{width:56px;height:56px}
+    .row .score{font-size:1.2rem}
+    .admin form{grid-template-columns:1fr}
+    .arow .fields{grid-template-columns:1fr}
+    .arow .votes{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Classifica ufficiale</div>
+    <h1 class="logo"><img src="logo.png" alt="Just Gif Dance Cup" width="1000" height="690"><span id="title" class="sr">Just Gif Dance Cup</span></h1>
+    <p class="sub" id="meta"></p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+
+  <main id="board"></main>
+
+  <section class="admin" id="admin" hidden>
+    <h2>Pannello giuria</h2>
+    <p class="hint">Le modifiche restano solo su questo dispositivo finché non premi "Esporta data.json" e lo carichi su GitHub insieme alle GIF nella cartella <b>gifs/</b>.</p>
+    <form id="addForm">
+      <input type="file" id="fFile" accept="image/*" required>
+      <input type="text" id="fTitle" placeholder="Nome della GIF" required>
+      <button class="btn primary" type="submit">Aggiungi</button>
+    </form>
+    <div id="adminList"></div>
+    <div class="actions">
+      <button class="btn primary" id="exportBtn">Esporta data.json</button>
+      <button class="btn" id="importBtn">Importa data.json</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="btn" id="copyBtn" hidden>Copia testo</button>
+      <button class="btn danger" id="resetBtn">Scarta modifiche locali</button>
+    </div>
+    <textarea id="jsonOut" readonly hidden aria-label="Contenuto di data.json"></textarea>
+  </section>
+
+  <footer>
+    <span id="footNote"></span>
+  </footer>
+</div>
+
+<div class="lb" id="lb"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="seed">
+{
+  "titolo": "Just Gif Dance Cup",
+  "aggiornato": "2026-11-27",
+  "categorie": [
+    {
+      "id": "danza",
+      "nome": "Passo di danza",
+      "emoji": "💃"
+    },
+    {
+      "id": "comicita",
+      "nome": "Comicità",
+      "emoji": "😂"
+    },
+    {
+      "id": "bellezza",
+      "nome": "Bellezza",
+      "emoji": "✨"
+    }
+  ],
+  "gif": [
+    {
+      "id": "g1",
+      "titolo": "Gattino in piedi",
+      "src": "gifs/gattino.gif",
+      "voti": {
+        "danza": 27,
+        "comicita": 26,
+        "bellezza": 22
+      }
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  "use strict";
+  var DRAFT_KEY = "jgdc-draft-v1";
+  var IMGS_KEY  = "jgdc-imgs-v1";
+  var DEFAULT = {
+    titolo: "Just Gif Dance Cup",
+    aggiornato: "",
+    categorie: [
+      { id: "danza", nome: "Passo di danza", emoji: "💃" },
+      { id: "comicita", nome: "Comicità", emoji: "😂" },
+      { id: "bellezza", nome: "Bellezza", emoji: "✨" }
+    ],
+    gif: []
+  };
+
+  var isAdmin = /[?&]admin\b/.test(location.search) || location.hash === "#admin" || location.hash === "#giuria";
+  var published = null;   // data.json pubblicato
+  var data = null;        // dati in uso
+  var localImgs = {};     // anteprime locali delle GIF appena aggiunte
+  var tab = "totale";
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  function load(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+  function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2200); }
+
+  function normalize(d){
+    d = d || {};
+    var out = {
+      titolo: d.titolo || DEFAULT.titolo,
+      aggiornato: d.aggiornato || "",
+      categorie: Array.isArray(d.categorie) && d.categorie.length ? d.categorie : clone(DEFAULT.categorie),
+      gif: Array.isArray(d.gif) ? d.gif : []
+    };
+    out.gif.forEach(function(g, i){
+      g.id = g.id || ("g" + Date.now().toString(36) + i);
+      g.voti = g.voti || {};
+      out.categorie.forEach(function(c){ g.voti[c.id] = Number(g.voti[c.id]) || 0; });
+    });
+    return out;
+  }
+
+  function total(g){ return data.categorie.reduce(function(s, c){ return s + (Number(g.voti[c.id]) || 0); }, 0); }
+  function score(g){ return tab === "totale" ? total(g) : (Number(g.voti[tab]) || 0); }
+  function src(g){ return localImgs[g.src] || g.src; }
+
+  function ranked(){
+    var arr = data.gif.slice().sort(function(a, b){
+      return score(b) - score(a) || total(b) - total(a) || String(a.titolo).localeCompare(String(b.titolo), "it");
+    });
+    var pos = 0, prev = null;
+    arr.forEach(function(g, i){ var s = score(g); if (s !== prev){ pos = i + 1; prev = s; } g._pos = pos; });
+    return arr;
+  }
+
+  function fmtDate(iso){
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function renderTabs(){
+    var items = [{ id: "totale", nome: "Classifica generale", emoji: "🏆" }].concat(data.categorie);
+    $("tabs").innerHTML = items.map(function(c){
+      return '<button class="tab" role="tab" data-tab="' + esc(c.id) + '" aria-selected="' + (c.id === tab) + '">' + esc(c.emoji || "") + " " + esc(c.nome) + "</button>";
+    }).join("");
+  }
+
+  function renderBoard(){
+    var list = ranked();
+    var label = tab === "totale" ? "punti totali" : "punti";
+    if (!list.length){
+      $("board").innerHTML = '<div class="empty"><div class="big">🪩</div><p><b>Nessuna GIF in gara… per ora.</b></p><p>La pista è libera: le prime GIF arrivano a breve.</p></div>';
+      return;
+    }
+    var max = 1;
+    data.gif.forEach(function(g){ data.categorie.forEach(function(c){ max = Math.max(max, Number(g.voti[c.id]) || 0); }); });
+
+    var top = list.slice(0, 3);
+    var order = [top[1], top[0], top[2]];
+    var cls = ["p2", "p1", "p3"];
+    var podium = '<section class="podium">' + order.map(function(g, i){
+      if (!g) return "<div></div>";
+      return '<div class="pod ' + cls[i] + '">' +
+        '<div class="frame" data-zoom="' + esc(g.id) + '"><img loading="lazy" src="' + esc(src(g)) + '" alt="' + esc(g.titolo) + '"><span class="badge">' + g._pos + "</span></div>" +
+        '<div class="name">' + esc(g.titolo) + "</div>" +
+        '<div class="step">' + score(g) + "<small>" + label + "</small></div>" +
+      "</div>";
+    }).join("") + "</section>";
+
+    var rest = list.slice(3);
+    var rows = rest.length ? '<section class="list">' + rest.map(function(g){
+      var bars = '<div class="bars">' + data.categorie.map(function(c){
+        var v = Number(g.voti[c.id]) || 0;
+        return '<div class="bar" title="' + esc(c.nome) + '"><span>' + esc(c.emoji || "") + '</span><div class="track"><div class="fill c-' + esc(c.id) + '" style="width:' + (v / max * 100) + '%"></div></div><span class="n">' + v + "</span></div>";
+      }).join("") + "</div>";
+      return '<div class="row">' +
+        '<div class="pos">' + g._pos + "</div>" +
+        '<div class="thumb" data-zoom="' + esc(g.id) + '"><img loading="lazy" src="' + esc(src(g)) + '" alt="' + esc(g.titolo) + '"></div>' +
+        '<div class="info"><div class="name">' + esc(g.titolo) + "</div>" + bars + "</div>" +
+        '<div class="score">' + score(g) + "<small>" + label + "</small></div>" +
+      "</div>";
+    }).join("") + "</section>" : "";
+
+    $("board").innerHTML = podium + rows;
+  }
+
+  function renderMeta(){
+    $("title").textContent = data.titolo;
+    var n = data.gif.length;
+    var parts = ["<b>" + n + "</b> GIF in gara"];
+    if (data.aggiornato) parts.push("aggiornata il " + esc(fmtDate(data.aggiornato)));
+    $("meta").innerHTML = parts.join(" · ");
+    $("footNote").innerHTML = esc(data.titolo) + " · " + new Date().getFullYear() + ' · <button class="linkbtn" id="toggleAdmin" type="button">' + (isAdmin ? "Chiudi pannello giuria" : "Pannello giuria") + "</button>";
+  }
+
+  function renderAdmin(){
+    if (!isAdmin) return;
+    $("admin").hidden = false;
+    $("adminList").innerHTML = data.gif.map(function(g){
+      var hasLocal = !!localImgs[g.src];
+      var votes = data.categorie.map(function(c){
+        return '<div class="vote"><label>' + esc(c.emoji || "") + " " + esc(c.nome) + '</label><div class="ctrl">' +
+          '<button class="btn sm" data-act="dec" data-id="' + esc(g.id) + '" data-cat="' + esc(c.id) + '" type="button">−</button>' +
+          '<input type="number" inputmode="numeric" data-act="set" data-id="' + esc(g.id) + '" data-cat="' + esc(c.id) + '" value="' + (Number(g.voti[c.id]) || 0) + '">' +
+          '<button class="btn sm" data-act="inc" data-id="' + esc(g.id) + '" data-cat="' + esc(c.id) + '" type="button">+</button>' +
+        "</div></div>";
+      }).join("");
+      return '<div class="arow">' +
+        '<img src="' + esc(src(g)) + '" alt="">' +
+        "<div>" +
+          '<div class="fields">' +
+            '<input type="text" data-act="title" data-id="' + esc(g.id) + '" value="' + esc(g.titolo) + '" placeholder="Nome">' +
+          "</div>" +
+          '<div class="votes">' + votes + "</div>" +
+          '<div class="file' + (hasLocal ? " warn" : "") + '">File: ' + esc(g.src) + (hasLocal ? " · da caricare su GitHub" : "") +
+          ' · <button class="btn sm danger" data-act="del" data-id="' + esc(g.id) + '" type="button" style="font-size:.75rem">Elimina</button></div>' +
+        "</div>" +
+      "</div>";
+    }).join("") || '<p class="hint">Aggiungi la prima GIF qui sopra.</p>';
+  }
+
+  function render(){ $("admin").hidden = !isAdmin; renderMeta(); renderTabs(); renderBoard(); renderAdmin(); }
+
+  function saveDraft(){
+    data.aggiornato = new Date().toISOString().slice(0, 10);
+    store(DRAFT_KEY, data);
+  }
+  function find(id){ for (var i = 0; i < data.gif.length; i++) if (data.gif[i].id === id) return data.gif[i]; return null; }
+
+  document.addEventListener("click", function(e){
+    if (!e.target.closest("#toggleAdmin")) return;
+    isAdmin = !isAdmin;
+    if (isAdmin) { var d = load(DRAFT_KEY); if (d) data = normalize(d); localImgs = load(IMGS_KEY) || localImgs; }
+    render();
+    if (isAdmin) $("admin").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Conferma in due tocchi (confirm() non funziona ovunque)
+  function armed(btn, label){
+    if (btn.dataset.armed) return true;
+    btn.dataset.armed = "1"; var old = btn.textContent; btn.textContent = label;
+    setTimeout(function(){ if (btn.isConnected){ delete btn.dataset.armed; btn.textContent = old; } }, 3000);
+    return false;
+  }
+
+  // Tabs
+  $("tabs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-tab]"); if (!b) return;
+    tab = b.getAttribute("data-tab"); renderTabs(); renderBoard();
+  });
+
+  // Lightbox
+  $("board").addEventListener("click", function(e){
+    var z = e.target.closest("[data-zoom]"); if (!z) return;
+    var g = find(z.getAttribute("data-zoom")); if (!g) return;
+    $("lbImg").src = src(g); $("lbImg").alt = g.titolo;
+    var det = data.categorie.map(function(c){ return (c.emoji || "") + " " + (Number(g.voti[c.id]) || 0); }).join("   ");
+    $("lbCap").innerHTML = esc(g.titolo) + "<span>" + esc(det) + " · totale " + total(g) + "</span>";
+    $("lb").classList.add("open");
+  });
+  $("lb").addEventListener("click", function(){ $("lb").classList.remove("open"); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") $("lb").classList.remove("open"); });
+
+  // Admin: aggiunta
+  function safeName(name){
+    var base = name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9._-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+    return base || ("gif-" + Date.now() + ".gif");
+  }
+  $("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var file = $("fFile").files[0]; if (!file) return;
+    var title = $("fTitle").value.trim() || file.name;
+    var path = "gifs/" + safeName(file.name);
+    var used = {}; data.gif.forEach(function(g){ used[g.src] = 1; });
+    var k = 2, p = path; while (used[p]) { p = path.replace(/(\.[^.]+)?$/, "-" + (k++) + "$1"); } path = p;
+    var reader = new FileReader();
+    reader.onload = function(){
+      localImgs[path] = reader.result;
+      if (!store(IMGS_KEY, localImgs)) toast("GIF pesante: l'anteprima resta solo finché non chiudi la pagina");
+      var g = { id: "g" + Date.now().toString(36), titolo: title, src: path, voti: {} };
+      data.categorie.forEach(function(c){ g.voti[c.id] = 0; });
+      data.gif.push(g);
+      saveDraft(); render();
+      $("addForm").reset();
+      toast("Aggiunta: " + title);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Admin: voti, nomi, eliminazione
+  $("adminList").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var g = find(b.getAttribute("data-id")); if (!g) return;
+    var act = b.getAttribute("data-act"), cat = b.getAttribute("data-cat");
+    if (act === "inc") g.voti[cat] = (Number(g.voti[cat]) || 0) + 1;
+    if (act === "dec") g.voti[cat] = Math.max(0, (Number(g.voti[cat]) || 0) - 1);
+    if (act === "del") {
+      if (!armed(b, "Tocca di nuovo per eliminare")) return;
+      data.gif = data.gif.filter(function(x){ return x !== g; });
+      delete localImgs[g.src]; store(IMGS_KEY, localImgs);
+    }
+    saveDraft(); render();
+  });
+  $("adminList").addEventListener("change", function(e){
+    var el = e.target, act = el.getAttribute("data-act"); if (!act) return;
+    var g = find(el.getAttribute("data-id")); if (!g) return;
+    if (act === "set") g.voti[el.getAttribute("data-cat")] = Math.max(0, parseInt(el.value, 10) || 0);
+    if (act === "title") g.titolo = el.value.trim() || g.titolo;
+    saveDraft(); renderMeta(); renderBoard(); if (act === "set") renderAdmin();
+  });
+
+  // Admin: export / import / reset
+  $("exportBtn").addEventListener("click", function(){
+    data.aggiornato = new Date().toISOString().slice(0, 10);
+    var out = clone(data); out.gif.forEach(function(g){ delete g._pos; });
+    var blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+    var json = JSON.stringify(out, null, 2);
+    try { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "data.json"; document.body.appendChild(a); a.click(); a.remove(); } catch(e){}
+    var ta = $("jsonOut"); ta.hidden = false; ta.value = json;
+    $("copyBtn").hidden = false;
+    var pending = data.gif.filter(function(g){ return localImgs[g.src]; }).map(function(g){ return g.src.replace("gifs/", ""); });
+    toast(pending.length ? "Ricorda di caricare in gifs/: " + pending.join(", ") : "data.json scaricato");
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var v = $("jsonOut").value;
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(function(){ toast("Copiato"); }, function(){ $("jsonOut").select(); toast("Seleziona e copia a mano"); });
+    else { $("jsonOut").select(); toast("Seleziona e copia a mano"); }
+  });
+  $("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+  $("importFile").addEventListener("change", function(){
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { data = normalize(JSON.parse(r.result)); saveDraft(); render(); toast("Dati importati"); }
+      catch(err){ toast("File non valido"); }
+    };
+    r.readAsText(f); this.value = "";
+  });
+  $("resetBtn").addEventListener("click", function(){
+    if (!armed(this, "Sicuro? Tocca di nuovo")) return;
+    try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(IMGS_KEY); } catch(e){}
+    localImgs = {}; data = normalize(clone(published)); render(); toast("Tornato alla versione pubblicata");
+  });
+
+  // Avvio
+  function start(pub){
+    published = normalize(pub);
+    data = published;
+    if (isAdmin) {
+      var draft = load(DRAFT_KEY); if (draft) data = normalize(draft);
+      localImgs = load(IMGS_KEY) || {};
+    }
+    render();
+  }
+  fetch("data.json", { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    .then(start)
+    .catch(function(){
+      var seed = null; try { seed = JSON.parse($("seed").textContent); } catch(e){}
+      start(seed || clone(DEFAULT));
+    });
+})();
+</script>
+</body>
+</html>

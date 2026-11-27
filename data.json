@@ -1,0 +1,33 @@
+{
+  "titolo": "Just Gif Dance Cup",
+  "aggiornato": "2026-11-27",
+  "categorie": [
+    {
+      "id": "danza",
+      "nome": "Passo di danza",
+      "emoji": "💃"
+    },
+    {
+      "id": "comicita",
+      "nome": "Comicità",
+      "emoji": "😂"
+    },
+    {
+      "id": "bellezza",
+      "nome": "Bellezza",
+      "emoji": "✨"
+    }
+  ],
+  "gif": [
+    {
+      "id": "g1",
+      "titolo": "Gattino in piedi",
+      "src": "gifs/gattino.gif",
+      "voti": {
+        "danza": 27,
+        "comicita": 26,
+        "bellezza": 22
+      }
+    }
+  ]
+}

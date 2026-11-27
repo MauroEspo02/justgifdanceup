@@ -260,7 +260,7 @@
     gif: []
   };
 
-  var isAdmin = /[?&]admin\b/.test(location.search) || location.hash === "#admin" || location.hash === "#giuria";
+  var isAdmin = false; // la classifica si aggiorna solo dal repo GitHub
   var published = null;   // data.json pubblicato
   var data = null;        // dati in uso
   var localImgs = {};     // anteprime locali delle GIF appena aggiunte
@@ -361,7 +361,7 @@
     var parts = ["<b>" + n + "</b> GIF in gara"];
     if (data.aggiornato) parts.push("aggiornata il " + esc(fmtDate(data.aggiornato)));
     $("meta").innerHTML = parts.join(" · ");
-    $("footNote").innerHTML = esc(data.titolo) + " · " + new Date().getFullYear() + ' · <button class="linkbtn" id="toggleAdmin" type="button">' + (isAdmin ? "Chiudi pannello giuria" : "Pannello giuria") + "</button>";
+    $("footNote").innerHTML = esc(data.titolo) + " · " + new Date().getFullYear() + "";
   }
 
   function renderAdmin(){

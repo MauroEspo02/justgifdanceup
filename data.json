@@ -27,8 +27,7 @@
         "danza": 27,
         "comicita": 26,
         "bellezza": 22
-      },
-      "penalita": 7
+      }
     },
     {
       "id": "g2",
@@ -38,7 +37,8 @@
         "danza": 12,
         "comicita": 19,
         "bellezza": 16
-      }
+      },
+      "penalita": -5
     }
   ]
 }

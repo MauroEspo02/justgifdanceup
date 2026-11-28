@@ -292,7 +292,7 @@
   }
 
   function total(g){ return data.categorie.reduce(function(s, c){ return s + (Number(g.voti[c.id]) || 0); }, 0) - (Number(g.penalita) || 0); }
-  function pen(g){ return tab === "totale" && Number(g.penalita) ? '<span class="pen">−' + Number(g.penalita) + " penalità</span>" : ""; }
+  function pen(){ return ""; }
   function score(g){ return tab === "totale" ? total(g) : (Number(g.voti[tab]) || 0); }
   function src(g){ return localImgs[g.src] || g.src; }
 
@@ -429,7 +429,7 @@
     var g = find(z.getAttribute("data-zoom")); if (!g) return;
     $("lbImg").src = src(g); $("lbImg").alt = g.titolo;
     var det = data.categorie.map(function(c){ return (c.emoji || "") + " " + (Number(g.voti[c.id]) || 0); }).join("   ");
-    $("lbCap").innerHTML = esc(g.titolo) + "<span>" + esc(det) + "" + (Number(g.penalita) ? " · penalità −" + Number(g.penalita) : "") + " · totale " + total(g) + "</span>";
+    $("lbCap").innerHTML = esc(g.titolo) + "<span>" + esc(det) + " · totale " + total(g) + "</span>";
     $("lb").classList.add("open");
   });
   $("lb").addEventListener("click", function(){ $("lb").classList.remove("open"); });

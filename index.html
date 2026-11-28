@@ -43,6 +43,7 @@
   @keyframes bop{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
   @media (prefers-reduced-motion:reduce){h1.logo img{animation:none}}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pen{display:block;margin-top:4px;font-size:.75rem;font-weight:700;color:#ff8fb6;text-align:center;font-family:"DM Sans",sans-serif}
   .sub{color:var(--muted);margin:0}
   .sub b{color:var(--ink)}
 
@@ -202,7 +203,7 @@
 <script type="application/json" id="seed">
 {
   "titolo": "Just Gif Dance Cup",
-  "aggiornato": "2026-11-27",
+  "aggiornato": "2026-11-28",
   "categorie": [
     {
       "id": "danza",
@@ -229,16 +230,17 @@
         "danza": 27,
         "comicita": 26,
         "bellezza": 22
-      }
+      },
+      "penalita": 7
     },
     {
       "id": "g2",
       "titolo": "Pappà l'americano",
       "src": "gifs/pappa-lamericano.gif",
       "voti": {
-        "danza": 0,
-        "comicita": 0,
-        "bellezza": 0
+        "danza": 12,
+        "comicita": 19,
+        "bellezza": 16
       }
     }
   ]
@@ -289,7 +291,8 @@
     return out;
   }
 
-  function total(g){ return data.categorie.reduce(function(s, c){ return s + (Number(g.voti[c.id]) || 0); }, 0); }
+  function total(g){ return data.categorie.reduce(function(s, c){ return s + (Number(g.voti[c.id]) || 0); }, 0) - (Number(g.penalita) || 0); }
+  function pen(g){ return tab === "totale" && Number(g.penalita) ? '<span class="pen">−' + Number(g.penalita) + " penalità</span>" : ""; }
   function score(g){ return tab === "totale" ? total(g) : (Number(g.voti[tab]) || 0); }
   function src(g){ return localImgs[g.src] || g.src; }
 
@@ -334,7 +337,7 @@
       return '<div class="pod ' + cls[i] + '">' +
         '<div class="frame" data-zoom="' + esc(g.id) + '"><img loading="lazy" src="' + esc(src(g)) + '" alt="' + esc(g.titolo) + '"><span class="badge">' + g._pos + "</span></div>" +
         '<div class="name">' + esc(g.titolo) + "</div>" +
-        '<div class="step">' + score(g) + "<small>" + label + "</small></div>" +
+        '<div class="step">' + score(g) + "<small>" + label + "</small></div>" + pen(g) +
       "</div>";
     }).join("") + "</section>";
 
@@ -348,7 +351,7 @@
         '<div class="pos">' + g._pos + "</div>" +
         '<div class="thumb" data-zoom="' + esc(g.id) + '"><img loading="lazy" src="' + esc(src(g)) + '" alt="' + esc(g.titolo) + '"></div>' +
         '<div class="info"><div class="name">' + esc(g.titolo) + "</div>" + bars + "</div>" +
-        '<div class="score">' + score(g) + "<small>" + label + "</small></div>" +
+        '<div class="score">' + score(g) + "<small>" + label + "</small>" + pen(g) + "</div>" +
       "</div>";
     }).join("") + "</section>" : "";
 
@@ -426,7 +429,7 @@
     var g = find(z.getAttribute("data-zoom")); if (!g) return;
     $("lbImg").src = src(g); $("lbImg").alt = g.titolo;
     var det = data.categorie.map(function(c){ return (c.emoji || "") + " " + (Number(g.voti[c.id]) || 0); }).join("   ");
-    $("lbCap").innerHTML = esc(g.titolo) + "<span>" + esc(det) + " · totale " + total(g) + "</span>";
+    $("lbCap").innerHTML = esc(g.titolo) + "<span>" + esc(det) + "" + (Number(g.penalita) ? " · penalità −" + Number(g.penalita) : "") + " · totale " + total(g) + "</span>";
     $("lb").classList.add("open");
   });
   $("lb").addEventListener("click", function(){ $("lb").classList.remove("open"); });

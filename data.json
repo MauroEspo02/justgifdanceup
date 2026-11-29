@@ -45,9 +45,9 @@
       "titolo": "Waka Luca Waka",
       "src": "gifs/waka-luca-waka.gif",
       "voti": {
-        "danza": 0,
-        "comicita": 0,
-        "bellezza": 0
+        "danza": 25,
+        "comicita": 19,
+        "bellezza": 11
       }
     }
   ]

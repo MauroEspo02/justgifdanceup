@@ -1,6 +1,6 @@
 {
   "titolo": "Just Gif Dance Cup",
-  "aggiornato": "2026-11-28",
+  "aggiornato": "2026-11-30",
   "categorie": [
     {
       "id": "danza",
@@ -48,6 +48,16 @@
         "danza": 25,
         "comicita": 19,
         "bellezza": 11
+      }
+    },
+    {
+      "id": "g4",
+      "titolo": "Nini D'Angeli",
+      "src": "gifs/nini-dangeli.gif",
+      "voti": {
+        "danza": 15,
+        "comicita": 18,
+        "bellezza": 15
       }
     }
   ]
